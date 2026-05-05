@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  /* 复古漫游主题配色 */
+  --retro-bg: #0d0914;
+  --retro-purple: #9d4edd;
+  --retro-pink: #f72585;
+  --retro-blue: #4cc9f0;
+  --retro-text: #e0e1dd;
+  
+  --background: var(--retro-bg);
+  --foreground: var(--retro-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-retro-bg: var(--retro-bg);
+  --color-retro-purple: var(--retro-purple);
+  --color-retro-pink: var(--retro-pink);
+  --color-retro-blue: var(--retro-blue);
+  --color-retro-text: var(--retro-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --animate-fade-in: fade-in 0.8s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* 新增：赛博朋克风不规则裁剪形状与线条纹理 */
+.cyber-clip {
+  clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+}
+
+.cyber-clip-alt {
+  clip-path: polygon(0 0, 90% 0, 100% 10%, 100% 100%, 10% 100%, 0 90%);
+}
+
+.bg-hatch {
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(157,78,221,0.2) 10px, rgba(157,78,221,0.2) 20px);
+}
+
+.bg-hatch-pink {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(247,37,133,0.15) 10px, rgba(247,37,133,0.15) 20px);
+}
+
+/* 新增：中日文字体 (CJK) 专属视觉特效 */
+.cjk-cyber-title {
+  font-family: var(--font-noto-sc), sans-serif;
+  letter-spacing: 0.05em;
+  text-shadow: 
+    3px 3px 0px var(--retro-purple),
+    -3px -3px 0px var(--retro-blue);
+  position: relative;
+  display: inline-block;
+  animation: rgb-split 3s infinite alternate; /* 加动效：持续的错位动画 */
+}
+
+@keyframes rgb-split {
+  0% { text-shadow: 3px 3px 0px var(--retro-purple), -3px -3px 0px var(--retro-blue); }
+  50% { text-shadow: 1px 1px 0px var(--retro-purple), -1px -1px 0px var(--retro-blue); }
+  100% { text-shadow: 4px 2px 0px var(--retro-purple), -2px -4px 0px var(--retro-blue); }
+}
+
+@keyframes float-skew {
+  0%, 100% { transform: translateY(0) skewX(-6deg); }
+  50% { transform: translateY(-8px) skewX(-6deg); }
+}
+
+.animate-float-skew {
+  animation: float-skew 4s ease-in-out infinite;
+}
+
+.cjk-cyber-title::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 2px;
+  top: -2px;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--retro-text);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.jp-vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-noto-sc), sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.4);
+  text-shadow: 2px 2px 0px rgba(247,37,133,0.3);
+}
+
+@keyframes rgb-split {
+  0% { text-shadow: 2px 0 0 rgba(255,0,0,0.8), -2px 0 0 rgba(0,255,255,0.8); }
+  50% { text-shadow: -2px 0 0 rgba(255,0,0,0.8), 2px 0 0 rgba(0,255,255,0.8); }
+  100% { text-shadow: 2px 0 0 rgba(255,0,0,0.8), -2px 0 0 rgba(0,255,255,0.8); }
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(2px, 2px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, -2px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(2px, -2px); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -2px); }
+  20% { clip-path: inset(30% 0 20% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(2px, -2px); }
+  60% { clip-path: inset(20% 0 50% 0); transform: translate(-2px, 2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 2px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, -2px); }
+}
+
+.glitch-hover-effect:hover::before,
+.glitch-hover-effect:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+}
+
+.glitch-hover-effect:hover::before {
+  left: 2px;
+  text-shadow: -2px 0 red;
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+  background-blend-mode: color-dodge;
+  background-color: rgba(255, 0, 0, 0.2);
+}
+
+.glitch-hover-effect:hover::after {
+  left: -2px;
+  text-shadow: -2px 0 blue;
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  background-blend-mode: color-dodge;
+  background-color: rgba(0, 255, 255, 0.2);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* 基础网格背景，增加复古感 */
+  background-image: 
+    linear-gradient(rgba(157, 78, 221, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 78, 221, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--retro-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--retro-purple);
+  border: 2px solid var(--retro-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--retro-pink);
+}
